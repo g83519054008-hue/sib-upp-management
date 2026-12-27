@@ -1,9 +1,41 @@
-name: Проверка PHP
+name: Проверка PHP и сборка Маркета
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, mbstring, bcmath, zip, dom, xml, xmlreader, xmlwriter, gd
+          tools: composer:v2
+      - name: Проверка синтаксиса PHP
+        run: find module config tests -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Установка зависимостей
+        run: |
+          composer install --working-dir=module/sib.management --no-dev --no-interaction --prefer-dist
+          composer check-platform-reqs --working-dir=module/sib.management --no-dev
+      - name: Проверка чтения, расчётов, очереди, контекста и Excel
+        run: |
+          php tests/run.php
+          for suite in capabilities context scope_matrix mcp_native mcp_read_tools verified_templates bot_commands excel market_install; do
+            php "tests/${suite}.php" || exit 1
+          done
+      - name: Проверка Python-утилит и сценария установки
+        run: |
+          python3 -m py_compile scripts/build_upp_metadata_index.py tools/validate_profile.py scripts/build_market.py tests/market_package.py
+          bash -n deploy/prepare-market.sh
+  marketplace:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,15 +44,22 @@ jobs:
           php-version: '8.2'
           extensions: curl, mbstring, bcmath, zip, dom, xml, xmlreader, xmlwriter, gd
           tools: composer:v2
-      - name: Проверка синтаксиса PHP
-        run: find module config tests -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
-      - name: Установка зависимостей
-        run: composer install --working-dir=module/sib.management --no-dev --no-interaction --prefer-dist
-      - name: Проверка чтения, расчётов, очереди, контекста и Excel
+      - name: Production-зависимости и проверка уязвимостей
         run: |
-          php tests/run.php
-          for suite in capabilities context scope_matrix mcp_native mcp_read_tools verified_templates bot_commands excel; do
-            php "tests/${suite}.php" || exit 1
-          done
-      - name: Проверка Python-утилит
-        run: python3 -m py_compile scripts/build_upp_metadata_index.py tools/validate_profile.py
+          composer install --working-dir=module/sib.management --no-dev --no-interaction --prefer-dist
+          composer audit --working-dir=module/sib.management --locked --no-dev --no-interaction
+      - name: Сборка и проверка архива
+        run: |
+          python3 scripts/build_market.py
+          python3 tests/market_package.py .local-artifacts/market/.last_version.zip
+          cd .local-artifacts/market
+          sha256sum -c SHA256SUMS
+      - name: Подготовка systemd на одноразовом Linux runner
+        run: bash tests/market_systemd.sh .local-artifacts/market/.last_version.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sib-management-market-0.3.6
+          path: .local-artifacts/market/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
