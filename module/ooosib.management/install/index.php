@@ -10,11 +10,13 @@ class ooosib_management extends CModule
     public $MODULE_VERSION_DATE;
     public $MODULE_NAME = 'SIB Управленческий помощник';
     public $MODULE_DESCRIPTION = 'Личный AI-бот руководителя и отчёты 1С УПП по запросу';
-    public $PARTNER_NAME = 'SIB';
-    public $PARTNER_URI = 'https://sib74.ru';
+    public $PARTNER_NAME;
+    public $PARTNER_URI;
 
     public function __construct()
     {
+        $this->PARTNER_NAME = "SIB";
+        $this->PARTNER_URI = "https://sib74.ru";
         require __DIR__ . '/version.php';
         $this->MODULE_VERSION = $arModuleVersion['VERSION'];
         $this->MODULE_VERSION_DATE = $arModuleVersion['VERSION_DATE'];
