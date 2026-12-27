@@ -37,6 +37,40 @@ class sib_management extends CModule
         if (!Loader::includeModule('im') || !Loader::includeModule('disk')) {
             throw new DomainException('Требуются модули IM и Disk коробочного Битрикс24.');
         }
+        // Глобальные каталоги worker рассчитаны на один независимый портал.
+        // Не регистрировать нового бота на втором портале с чужой конфигурацией.
+        if (!class_exists(\Sib\Management\Config::class, false)) {
+            require_once dirname(__DIR__) . '/lib/Config.php';
+        }
+        $cfgExists = false;
+        foreach ([\Sib\Management\Config::ENV_PATH, \Sib\Management\Config::PATH] as $path) {
+            if (file_exists($path) || is_link($path)) { $cfgExists = true; break; }
+        }
+        if ($cfgExists) {
+            try {
+                $cfg = \Sib\Management\Config::load();
+            } catch (Throwable) {
+                throw new DomainException('Существующая конфигурация недоступна. Проверьте её с администратором ОС.');
+            }
+            $configuredRoot = $cfg['bitrix']['document_root'] ?? '';
+            $currentRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+            $configured = is_string($configuredRoot) && $configuredRoot !== '' ? realpath($configuredRoot) : false;
+            $current = is_string($currentRoot) && $currentRoot !== '' ? realpath($currentRoot) : false;
+            if (!$configured || !$current || $configured !== $current) {
+                throw new DomainException('Существующая конфигурация относится к другому порталу или не содержит корень сайта.');
+            }
+        } elseif (self::hasExistingQueue()) {
+            throw new DomainException('Найдена очередь без конфигурации. Проверьте прежнюю установку с администратором ОС.');
+        }
+    }
+
+    private static function hasExistingQueue(): bool
+    {
+        if (!class_exists(\Sib\Management\Queue::class, false)) {
+            require_once dirname(__DIR__) . '/lib/Queue.php';
+        }
+        $dir = \Sib\Management\Queue::DIR;
+        return file_exists($dir) || is_link($dir);
     }
 
     private function failure(string $message, Throwable $cause): bool

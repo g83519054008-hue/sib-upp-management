@@ -27,6 +27,12 @@ namespace Bitrix\Im {
     }
 }
 namespace Sib\Management {
+    final class Config {
+        public const ENV_PATH=__DIR__.'/market_install_env_fixture';
+        public const PATH=__DIR__.'/market_install_config_fixture';
+        public static array $cfg=[];
+        public static function load(): array { return self::$cfg; }
+    }
     final class Bot {
         public static int $id=0;
         public static int $calls=0;
@@ -47,7 +53,7 @@ namespace Sib\Management {
 namespace {
     use Bitrix\Main\{ModuleManager, Loader};
     use Bitrix\Main\Config\Option;
-    use Sib\Management\{Bot, Queue};
+    use Sib\Management\{Bot, Config, Queue};
     class CModule {}
     define('B_PROLOG_INCLUDED', true);
     $modulePath=$argv[1]??__DIR__.'/../module/sib.management';
@@ -64,6 +70,20 @@ namespace {
     Loader::$missing=['disk'];
     expect(rejected(fn()=>$m->DoInstall()) && !ModuleManager::$installed && Bot::$calls===0,'missing IM/Disk fails before registration');
     Loader::$missing=[];
+    $_SERVER['DOCUMENT_ROOT']=__DIR__;
+    touch(Config::ENV_PATH);
+    try {
+        Config::$cfg=['bitrix'=>['document_root'=>dirname(__DIR__)]];
+        expect(rejected(fn()=>$m->DoInstall()) && !ModuleManager::$installed && Bot::$calls===0,'another portal configuration prevents registration');
+        Config::$cfg=['bitrix'=>['document_root'=>__DIR__]];
+        expect($m->DoInstall() && ModuleManager::$installed,'same portal config allows installation');
+        ModuleManager::$installed=false;
+        Bot::$id=0;
+    } finally { unlink(Config::ENV_PATH); }
+    mkdir(Queue::DIR,0700);
+    try {
+        expect(rejected(fn()=>$m->DoInstall()) && !ModuleManager::$installed,'orphan queue prevents registration');
+    } finally { rmdir(Queue::DIR); }
     Bot::$allow=false;
     expect(rejected(fn()=>$m->DoInstall()) && !ModuleManager::$installed,'failed bot registration rolls back new installation');
     Bot::$allow=true;

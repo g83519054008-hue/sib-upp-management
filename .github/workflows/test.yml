@@ -54,6 +54,8 @@ jobs:
           python3 tests/market_package.py .local-artifacts/market/.last_version.zip
           cd .local-artifacts/market
           sha256sum -c SHA256SUMS
+      - name: Подготовка systemd на одноразовом Linux runner
+        run: bash tests/market_systemd.sh .local-artifacts/market/.last_version.zip
       - uses: actions/upload-artifact@v4
         with:
           name: sib-management-market-0.3.6
