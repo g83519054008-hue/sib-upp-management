@@ -11,36 +11,113 @@ class sib_management extends CModule
     public $MODULE_NAME = 'SIB Управленческий помощник';
     public $MODULE_DESCRIPTION = 'Личный AI-бот руководителя и отчёты 1С УПП по запросу';
     public $PARTNER_NAME = 'SIB';
+    public $PARTNER_URI = 'https://sib74.ru';
+
     public function __construct()
     {
         require __DIR__ . '/version.php';
         $this->MODULE_VERSION = $arModuleVersion['VERSION'];
         $this->MODULE_VERSION_DATE = $arModuleVersion['VERSION_DATE'];
     }
-    public function DoInstall()
+
+    private function preflight(): void
     {
-        if (PHP_VERSION_ID < 80200 || !Loader::includeModule('im') || !Loader::includeModule('disk')) {
-            throw new RuntimeException('Требуются PHP 8.2 или новее, модули IM и Disk');
+        if (PHP_VERSION_ID < 80200 || PHP_INT_SIZE < 8) {
+            throw new DomainException('Требуется PHP 8.2 или новее (64-разрядный).');
         }
+        $extensions = ['curl','mbstring','bcmath','ctype','dom','fileinfo','filter','gd','iconv',
+            'libxml','simplexml','xml','xmlreader','xmlwriter','zip','zlib','openssl'];
+        $missing = array_filter($extensions, static fn($ext) => !extension_loaded($ext));
+        if ($missing) {
+            throw new DomainException('Не установлены расширения PHP: ' . implode(', ', $missing));
+        }
+        if (!is_file(dirname(__DIR__) . '/vendor/autoload.php')) {
+            throw new DomainException('Нет библиотек Excel. Используйте полный установочный пакет или установите зависимости Composer по инструкции.');
+        }
+        if (!Loader::includeModule('im') || !Loader::includeModule('disk')) {
+            throw new DomainException('Требуются модули IM и Disk коробочного Битрикс24.');
+        }
+    }
+
+    private function failure(string $message, Throwable $cause): bool
+    {
+        if (PHP_SAPI === 'cli') { throw new RuntimeException($message, 0, $cause); }
+        global $APPLICATION;
+        // Не показываем исключения API, адреса, настройки и трассировку в административном интерфейсе.
+        $APPLICATION->ThrowException($message);
+        return false;
+    }
+
+    private function installModule(): void
+    {
         $wasInstalled = ModuleManager::isModuleInstalled($this->MODULE_ID);
         ModuleManager::registerModule($this->MODULE_ID);
         try {
             if (!Loader::includeModule($this->MODULE_ID)) { throw new RuntimeException('Не удалось загрузить модуль'); }
-            \Sib\Management\Bot::registration();
+            if (!$wasInstalled || !\Sib\Management\Bot::id()) {
+                \Sib\Management\Bot::registration();
+            }
         } catch (Throwable $e) {
             if (!$wasInstalled) { ModuleManager::unRegisterModule($this->MODULE_ID); }
             throw $e;
         }
     }
+
+    public function DoInstall()
+    {
+        try {
+            $this->preflight();
+        } catch (DomainException $e) {
+            return $this->failure($e->getMessage(), $e);
+        } catch (Throwable $e) {
+            return $this->failure('Не удалось проверить компоненты модуля.', $e);
+        }
+        try {
+            $this->installModule();
+        } catch (Throwable $e) {
+            return $this->failure('Не удалось зарегистрировать модуль и чат-бота. Проверьте модули IM и Disk и повторите установку.', $e);
+        }
+        if (PHP_SAPI !== 'cli') {
+            global $APPLICATION;
+            $APPLICATION->IncludeAdminFile('SIB Управленческий помощник — установка', __DIR__ . '/step.php');
+        }
+        return true;
+    }
+
     public function DoUninstall()
     {
-        if (!Loader::includeModule('im') || !Loader::includeModule($this->MODULE_ID)) { throw new RuntimeException('Не удалось загрузить модуль'); }
-        $id = \Sib\Management\Bot::id();
-        if ($id && !\Bitrix\Im\Bot::unRegister(['BOT_ID'=>$id,'MODULE_ID'=>$this->MODULE_ID])) {
-            throw new RuntimeException('Не удалось удалить бота; регистрация модуля сохранена');
+        $lock = null;
+        try {
+            if (!Loader::includeModule('im') || !Loader::includeModule($this->MODULE_ID)) {
+                throw new RuntimeException('Не удалось загрузить модуль');
+            }
+            // Фоновая служба останавливается администратором до удаления.
+            // Не удалять бота во время активной обработки задания.
+            $dir = \Sib\Management\Queue::DIR;
+            if (file_exists($dir) || is_link($dir)) {
+                $lock = (new \Sib\Management\Queue())->lock('worker', true);
+                if (!$lock) {
+                    throw new DomainException('Остановите и отключите службу sib-upp-management, затем повторите удаление.');
+                }
+            }
+            $id = \Sib\Management\Bot::id();
+            if ($id && !\Bitrix\Im\Bot::unRegister(['BOT_ID'=>$id,'MODULE_ID'=>$this->MODULE_ID])) {
+                throw new RuntimeException('Не удалось удалить бота');
+            }
+            \Bitrix\Main\Config\Option::delete($this->MODULE_ID);
+            ModuleManager::unRegisterModule($this->MODULE_ID);
+            // Не удалять настройки, очередь и пользовательские данные автоматически.
+        } catch (DomainException $e) {
+            return $this->failure($e->getMessage(), $e);
+        } catch (Throwable $e) {
+            return $this->failure('Не удалось удалить модуль. Остановите службу sib-upp-management и проверьте её состояние и доступность IM.', $e);
+        } finally {
+            if (is_resource($lock)) { fclose($lock); }
         }
-        \Bitrix\Main\Config\Option::delete($this->MODULE_ID);
-        ModuleManager::unRegisterModule($this->MODULE_ID);
-        // Сохранить внешнюю конфигурацию и очередь; удаление приватного состояния выполняет оператор явно.
+        if (PHP_SAPI !== 'cli') {
+            global $APPLICATION;
+            $APPLICATION->IncludeAdminFile('SIB Управленческий помощник — удаление', __DIR__ . '/unstep.php');
+        }
+        return true;
     }
 }
