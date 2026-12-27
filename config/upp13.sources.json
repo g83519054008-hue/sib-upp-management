@@ -1,0 +1,1230 @@
+{
+  "sources": {
+    "purchase_receipt": {
+      "entity": "Document_ПоступлениеТоваровУслуг",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВалютаДокумента_Key": "guid", "ВидОперации": "string", "ДоговорКонтрагента_Key": "guid", "Контрагент_Key": "guid", "Организация_Key": "guid", "ПодразделениеОрганизации_Key": "guid", "Подразделение_Key": "guid", "СуммаДокумента": "number", "СуммаВключаетНДС": "bool", "УчитыватьНДС": "bool"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "ДоговорКонтрагента_Key", "Контрагент_Key", "Организация_Key", "ПодразделениеОрганизации_Key", "Подразделение_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "purchase_expense": {
+      "entity": "Document_ПоступлениеДопРасходов",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВалютаДокумента_Key": "guid", "ВидОперации": "string", "ДоговорКонтрагента_Key": "guid", "Контрагент_Key": "guid", "Организация_Key": "guid", "Подразделение_Key": "guid", "СуммаДокумента": "number"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "ДоговорКонтрагента_Key", "Контрагент_Key", "Организация_Key", "Подразделение_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "supplier_return": {
+      "entity": "Document_ВозвратТоваровПоставщику",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Подразделение_Key": "guid", "ВидОперации": "string", "Склад_Key": "guid", "ДоговорКонтрагента_Key": "guid", "Контрагент_Key": "guid", "ВалютаДокумента_Key": "guid", "СуммаДокумента": "number"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "Склад_Key", "ДоговорКонтрагента_Key", "Контрагент_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "sales_shipment": {
+      "entity": "Document_РеализацияТоваровУслуг",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВалютаДокумента_Key": "guid", "ВидОперации": "string", "ДоговорКонтрагента_Key": "guid", "Контрагент_Key": "guid", "Организация_Key": "guid", "Подразделение_Key": "guid", "Склад_Key": "guid", "СуммаДокумента": "number", "ПодразделениеОрганизации_Key": "guid", "СуммаВключаетНДС": "bool", "УчитыватьНДС": "bool"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "ДоговорКонтрагента_Key", "Контрагент_Key", "Организация_Key", "Подразделение_Key", "Склад_Key", "ПодразделениеОрганизации_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "customer_return": {
+      "entity": "Document_ВозвратТоваровОтПокупателя",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВалютаДокумента_Key": "guid", "ВидОперации": "string", "ДоговорКонтрагента_Key": "guid", "Контрагент_Key": "guid", "Организация_Key": "guid", "Подразделение_Key": "guid", "СуммаДокумента": "number"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "ДоговорКонтрагента_Key", "Контрагент_Key", "Организация_Key", "Подразделение_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "sales_adjustment": {
+      "entity": "Document_КорректировкаРеализации",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВидОперации": "string", "Организация_Key": "guid", "СуммаДокумента": "number", "Подразделение_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid", "Склад_Key": "guid", "ВалютаДокумента_Key": "guid", "ПодразделениеОрганизации_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "Контрагент_Key", "ДоговорКонтрагента_Key", "Склад_Key", "ПодразделениеОрганизации_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "purchase_adjustment": {
+      "entity": "Document_КорректировкаПоступления",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВидОперации": "string", "Организация_Key": "guid", "Подразделение_Key": "guid", "СуммаДокумента": "number", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid", "Склад_Key": "guid", "ВалютаДокумента_Key": "guid", "ПодразделениеОрганизации_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "Контрагент_Key", "ДоговорКонтрагента_Key", "Склад_Key", "ПодразделениеОрганизации_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "bank_payment_in": {
+      "entity": "Document_ПлатежноеПоручениеВходящее",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВалютаДокумента_Key": "guid", "ВидОперации": "string", "ДоговорКонтрагента_Key": "guid", "Контрагент_Key": "guid", "Организация_Key": "guid", "СтатьяДвиженияДенежныхСредств_Key": "guid", "СуммаДокумента": "number", "Подразделение_Key": "guid", "ПодразделениеОрганизации_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "ДоговорКонтрагента_Key", "Контрагент_Key", "Организация_Key", "СтатьяДвиженияДенежныхСредств_Key", "Подразделение_Key", "ПодразделениеОрганизации_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "bank_payment_out": {
+      "entity": "Document_ПлатежноеПоручениеИсходящее",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid", "ВалютаДокумента_Key": "guid", "СуммаДокумента": "number", "ВидОперации": "string", "СтатьяДвиженияДенежныхСредств_Key": "guid", "Подразделение_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Контрагент_Key", "ДоговорКонтрагента_Key", "СтатьяДвиженияДенежныхСредств_Key", "Подразделение_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "bank_order_in": {
+      "entity": "Document_ПлатежныйОрдерПоступлениеДенежныхСредств",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВалютаДокумента_Key": "guid", "ВидОперации": "string", "ДоговорКонтрагента_Key": "guid", "Контрагент_Key": "guid", "Организация_Key": "guid", "СтатьяДвиженияДенежныхСредств_Key": "guid", "СуммаДокумента": "number", "Подразделение_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "ДоговорКонтрагента_Key", "Контрагент_Key", "Организация_Key", "СтатьяДвиженияДенежныхСредств_Key", "Подразделение_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "bank_order_out": {
+      "entity": "Document_ПлатежныйОрдерСписаниеДенежныхСредств",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid", "ВалютаДокумента_Key": "guid", "СуммаДокумента": "number", "ВидОперации": "string", "СтатьяДвиженияДенежныхСредств_Key": "guid", "Подразделение_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Контрагент_Key", "ДоговорКонтрагента_Key", "СтатьяДвиженияДенежныхСредств_Key", "Подразделение_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "cash_order_in": {
+      "entity": "Document_ПриходныйКассовыйОрдер",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Касса_Key": "guid", "Подразделение_Key": "guid", "ВидОперации": "string", "ДоговорКонтрагента_Key": "guid", "ВалютаДокумента_Key": "guid", "СуммаДокумента": "number", "СтатьяДвиженияДенежныхСредств_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Касса_Key", "Подразделение_Key", "ДоговорКонтрагента_Key", "СтатьяДвиженияДенежныхСредств_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "cash_order_out": {
+      "entity": "Document_РасходныйКассовыйОрдер",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Касса_Key": "guid", "Подразделение_Key": "guid", "ДоговорКонтрагента_Key": "guid", "ВалютаДокумента_Key": "guid", "ВидОперации": "string", "СуммаДокумента": "number", "СтатьяДвиженияДенежныхСредств_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Касса_Key", "Подразделение_Key", "ДоговорКонтрагента_Key", "СтатьяДвиженияДенежныхСредств_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "debt_adjustment": {
+      "entity": "Document_КорректировкаДолга",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "ВидОперации": "string", "Подразделение_Key": "guid", "ВалютаДокумента_Key": "guid", "ДоговорКонтрагента_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "ДоговорКонтрагента_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "shift_production": {
+      "entity": "Document_ОтчетПроизводстваЗаСмену",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Склад_Key": "guid", "ПодразделениеОрганизации_Key": "guid", "Подразделение_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Склад_Key", "ПодразделениеОрганизации_Key", "Подразделение_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "material_issue": {
+      "entity": "Document_ТребованиеНакладная",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Склад_Key": "guid", "Подразделение_Key": "guid", "ПодразделениеОрганизации_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Склад_Key", "Подразделение_Key", "ПодразделениеОрганизации_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "stock_transfer": {
+      "entity": "Document_ПеремещениеТоваров",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВидОперации": "string", "Организация_Key": "guid", "Подразделение_Key": "guid", "СкладОтправитель_Key": "guid", "СкладПолучатель_Key": "guid", "ПодразделениеОрганизации_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "СкладОтправитель_Key", "СкладПолучатель_Key", "ПодразделениеОрганизации_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "stock_receipt": {
+      "entity": "Document_ОприходованиеТоваров",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Подразделение_Key": "guid", "Склад_Key": "guid", "СуммаДокумента": "number", "ВидОперации": "string"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "Склад_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "stock_writeoff": {
+      "entity": "Document_СписаниеТоваров",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВидОперации": "string", "Организация_Key": "guid", "Подразделение_Key": "guid", "Склад_Key": "guid", "СуммаДокумента": "number"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "Склад_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "stock_inventory": {
+      "entity": "Document_ИнвентаризацияТоваровНаСкладе",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "Организация_Key": "guid", "Склад_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Склад_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "stock_assembly": {
+      "entity": "Document_КомплектацияНоменклатуры",
+      "description": "Заголовки хозяйственных документов УПП.",
+      "document_collection": true,
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "DeletionMark": "bool", "Posted": "bool", "ВидОперации": "string", "Организация_Key": "guid", "Подразделение_Key": "guid", "ПодразделениеОрганизации_Key": "guid", "Склад_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "DeletionMark", "Posted", "Организация_Key", "Подразделение_Key", "ПодразделениеОрганизации_Key", "Склад_Key", "Контрагент_Key", "ДоговорКонтрагента_Key"],
+      "required_filters": ["Date", "DeletionMark"],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "settlement_movements": {
+      "entity": "AccumulationRegister_ВзаиморасчетыСКонтрагентами_RecordType",
+      "description": "Активные управленческие движения по регистратору. Строки движения могут повторять документ. Это не сумма документа и не задолженность.",
+      "fields": {
+        "Period": "date", "Recorder": "string", "Recorder_Type": "string", "LineNumber": "number",
+        "Active": "bool", "RecordType": "string", "Организация_Key": "guid", "Контрагент_Key": "guid",
+        "ДоговорКонтрагента_Key": "guid", "СуммаУпр": "number"
+      },
+      "filter_fields": ["Period", "Active", "Организация_Key", "Контрагент_Key", "ДоговорКонтрагента_Key"],
+      "required_filters": ["Period", "Active"],
+      "order_by": ["Period", "Recorder", "Recorder_Type", "LineNumber"]
+    },
+    "organizations": {
+      "entity": "Catalog_Организации",
+      "description": "Организации: идентификатор, название, ИНН и КПП",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool",
+        "ИНН": "string",
+        "КПП": "string"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark",
+        "ИНН",
+        "КПП"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "counterparties": {
+      "entity": "Catalog_Контрагенты",
+      "description": "Названия контрагентов, признаки покупателя/поставщика. Не запрашивать контактные или паспортные данные.",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool",
+        "Покупатель": "bool",
+        "Поставщик": "bool",
+        "IsFolder": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark",
+        "Покупатель",
+        "Поставщик",
+        "IsFolder"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "products": {
+      "entity": "Catalog_Номенклатура",
+      "description": "Номенклатура и единица хранения остатка",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool",
+        "IsFolder": "bool",
+        "ЕдиницаХраненияОстатков_Key": "guid"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark",
+        "IsFolder",
+        "ЕдиницаХраненияОстатков_Key"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "warehouses": {
+      "entity": "Catalog_Склады",
+      "description": "Склады",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool",
+        "IsFolder": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark",
+        "IsFolder"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "departments": {
+      "entity": "Catalog_Подразделения",
+      "description": "Подразделения управленческого учета",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "projects": {
+      "entity": "Catalog_Проекты",
+      "description": "Проекты",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool",
+        "IsFolder": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark",
+        "IsFolder"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "cash_articles": {
+      "entity": "Catalog_СтатьиДвиженияДенежныхСредств",
+      "description": "Статьи движения денежных средств",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool",
+        "IsFolder": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark",
+        "IsFolder"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "production_statuses": {
+      "entity": "Catalog_ак_СтатусыЗаказовНаПроизводство",
+      "description": "Доработка базы: справочник статусов производственных заказов",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "currencies": {
+      "entity": "Catalog_Валюты",
+      "description": "Валюты",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "contracts": {
+      "entity": "Catalog_ДоговорыКонтрагентов",
+      "description": "Договоры контрагентов: вид договора, валюта и параметры срока долга; не суммировать разные валюты.",
+      "fields": {
+        "Ref_Key": "guid",
+        "Description": "string",
+        "DeletionMark": "bool",
+        "Owner_Key": "guid",
+        "Организация_Key": "guid",
+        "ВалютаВзаиморасчетов_Key": "guid",
+        "ВидДоговора": "string",
+        "ДопустимоеЧислоДнейЗадолженности": "number",
+        "КонтролироватьЧислоДнейЗадолженности": "bool",
+        "ВестиПоДокументамРасчетовСКонтрагентом": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Description",
+        "DeletionMark",
+        "Owner_Key",
+        "Организация_Key",
+        "ВидДоговора"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Ref_Key"
+      ]
+    },
+    "production_orders": {
+      "document_collection": true,
+      "entity": "Document_ЗаказНаПроизводство",
+      "description": "Производственные заказы: плановые даты, собственный статус УПП, подразделение. Posted и DeletionMark проверять явно.",
+      "fields": {
+        "Ref_Key": "guid",
+        "Number": "string",
+        "Date": "date",
+        "DeletionMark": "bool",
+        "Posted": "bool",
+        "Организация_Key": "guid",
+        "Подразделение_Key": "guid",
+        "ДатаЗапуска": "date",
+        "ДатаИсполнения": "date",
+        "ак_СтатусЗаказа_Key": "guid"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Number",
+        "Date",
+        "DeletionMark",
+        "Posted",
+        "Организация_Key",
+        "Подразделение_Key",
+        "ДатаЗапуска",
+        "ДатаИсполнения",
+        "ак_СтатусЗаказа_Key"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Date",
+        "Ref_Key"
+      ]
+    },
+    "customer_order_closure": {
+      "document_collection": true,
+      "entity": "Document_ЗакрытиеЗаказовПокупателей",
+      "description": "Документы закрытия заказов покупателей. Проведение документа подтверждает закрытие, степень исполнения проверяется отдельно.",
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "Posted": "bool", "DeletionMark": "bool", "Организация_Key": "guid", "Подразделение_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "Posted", "DeletionMark", "Организация_Key", "Подразделение_Key"],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "supplier_order_closure": {
+      "document_collection": true,
+      "entity": "Document_ЗакрытиеЗаказовПоставщикам",
+      "description": "Документы закрытия заказов поставщикам. Проведение документа подтверждает закрытие, степень исполнения проверяется отдельно.",
+      "fields": {"Ref_Key": "guid", "Number": "string", "Date": "date", "Posted": "bool", "DeletionMark": "bool", "Организация_Key": "guid", "Подразделение_Key": "guid"},
+      "filter_fields": ["Ref_Key", "Number", "Date", "Posted", "DeletionMark", "Организация_Key", "Подразделение_Key"],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": ["Date", "Ref_Key"]
+    },
+    "customer_order_documents": {
+      "document_collection": true,
+      "entity": "Document_ЗаказПокупателя",
+      "description": "Документы заказов покупателей: сроки отгрузки, оплаты, закрытия, сумма в валюте документа; не считать сумму фактической продажей.",
+      "fields": {
+        "Ref_Key": "guid",
+        "Number": "string",
+        "Date": "date",
+        "DeletionMark": "bool",
+        "Posted": "bool",
+        "Организация_Key": "guid",
+        "Подразделение_Key": "guid",
+        "Контрагент_Key": "guid",
+        "ДоговорКонтрагента_Key": "guid",
+        "ВалютаДокумента_Key": "guid",
+        "ДатаОплаты": "date",
+        "ДатаОтгрузки": "date",
+        "ДатаЗакрытияЗаказа": "date",
+        "СуммаДокумента": "number",
+        "СуммаВключаетНДС": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Number",
+        "Date",
+        "DeletionMark",
+        "Posted",
+        "Организация_Key",
+        "Подразделение_Key",
+        "Контрагент_Key",
+        "ДоговорКонтрагента_Key",
+        "ВалютаДокумента_Key",
+        "ДатаОплаты",
+        "ДатаОтгрузки",
+        "ДатаЗакрытияЗаказа",
+        "СуммаВключаетНДС"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Date",
+        "Ref_Key"
+      ]
+    },
+    "supplier_order_documents": {
+      "document_collection": true,
+      "entity": "Document_ЗаказПоставщику",
+      "description": "Документы заказов поставщикам: сроки поступления и оплаты, сумма в валюте документа.",
+      "fields": {
+        "Ref_Key": "guid",
+        "Number": "string",
+        "Date": "date",
+        "DeletionMark": "bool",
+        "Posted": "bool",
+        "Организация_Key": "guid",
+        "Подразделение_Key": "guid",
+        "Контрагент_Key": "guid",
+        "ДоговорКонтрагента_Key": "guid",
+        "ВалютаДокумента_Key": "guid",
+        "ДатаОплаты": "date",
+        "ДатаПоступления": "date",
+        "СуммаДокумента": "number",
+        "СуммаВключаетНДС": "bool"
+      },
+      "filter_fields": [
+        "Ref_Key",
+        "Number",
+        "Date",
+        "DeletionMark",
+        "Posted",
+        "Организация_Key",
+        "Подразделение_Key",
+        "Контрагент_Key",
+        "ДоговорКонтрагента_Key",
+        "ВалютаДокумента_Key",
+        "ДатаОплаты",
+        "ДатаПоступления",
+        "СуммаВключаетНДС"
+      ],
+      "required_filters": [],
+      "sum_fields": [],
+      "order_by": [
+        "Date",
+        "Ref_Key"
+      ]
+    }
+  },
+  "reference_catalogs": {
+    "storage_units": "Catalog_ЕдиницыИзмерения",
+    "product_characteristics": "Catalog_ХарактеристикиНоменклатуры",
+    "product_series": "Catalog_СерииНоменклатуры",
+    "stock_quality": "Catalog_Качество"
+  },
+  "virtual_sources": {
+    "sales_by_org": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_Продажи",
+      "function": "Turnovers",
+      "description": "Продажи по организациям: СтоимостьTurnover — сумма с НДС как в контрольном отчёте «Продажи», СтоимостьБезСкидокTurnover — сумма без скидок, НДСTurnover — НДС. КоличествоTurnover показывать только при сопоставимых единицах измерения. Не прибыль.",
+      "reconciliation": {
+        "mode": "bounded_turnover",
+        "start": "2026-11-01",
+        "end": "2026-11-07",
+        "fields": ["Организация_Key", "СтоимостьTurnover", "СтоимостьБезСкидокTurnover", "КоличествоTurnover"],
+        "organization_scope": {
+          "period": {"start": "2026-11-01", "end_inclusive": "2026-11-07"},
+          "fields": ["Организация_Key", "СтоимостьTurnover", "СтоимостьБезСкидокTurnover", "КоличествоTurnover"]
+        }
+      },
+      "dimensions": [
+        "Организация"
+      ],
+      "fields": {
+        "Организация_Key": "guid",
+        "СтоимостьTurnover": "number",
+        "НДСTurnover": "number",
+        "СтоимостьБезСкидокTurnover": "number",
+        "КоличествоTurnover": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "Проект_Key": "guid",
+        "Подразделение_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "sales_by_customer": {
+      "aggregation_currency": "RUB",
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Сумма продаж с НДС по покупателям сверена на контрольной неделе.",
+        "organization_scope": {
+          "period": {
+            "start": "2026-11-01",
+            "end_inclusive": "2026-11-07"
+          },
+          "fields": [
+            "Организация_Key",
+            "Контрагент_Key",
+            "СтоимостьTurnover"
+          ]
+        }
+      },
+      "entity": "AccumulationRegister_Продажи",
+      "function": "Turnovers",
+      "description": "Продажи в разрезе организации и контрагента, с НДС и сумма НДС. Сумма не означает оплату.",
+      "dimensions": [
+        "Организация",
+        "Контрагент"
+      ],
+      "fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "СтоимостьTurnover": "number",
+        "НДСTurnover": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "Проект_Key": "guid",
+        "Подразделение_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "sales_by_project": {
+      "aggregation_currency": "RUB",
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Сумма продаж с НДС по проектам сверена на контрольной неделе.",
+        "organization_scope": {
+          "period": {
+            "start": "2026-11-01",
+            "end_inclusive": "2026-11-07"
+          },
+          "fields": [
+            "Организация_Key",
+            "Проект_Key",
+            "СтоимостьTurnover"
+          ]
+        }
+      },
+      "entity": "AccumulationRegister_Продажи",
+      "function": "Turnovers",
+      "description": "Продажи по проектам и организациям, с НДС и сумма НДС.",
+      "dimensions": [
+        "Организация",
+        "Проект"
+      ],
+      "fields": {
+        "Организация_Key": "guid",
+        "Проект_Key": "guid",
+        "СтоимостьTurnover": "number",
+        "НДСTurnover": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "Проект_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "sales_by_product": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_Продажи",
+      "function": "Turnovers",
+      "description": "Суммы продаж по организациям и номенклатуре. Единицы количества пока не подтверждены.",
+      "dimensions": ["Организация", "Номенклатура"],
+      "fields": {
+        "Организация_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "СтоимостьTurnover": "number",
+        "НДСTurnover": "number",
+        "СтоимостьБезСкидокTurnover": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "Проект_Key": "guid",
+        "Подразделение_Key": "guid"
+      },
+      "required_filters": ["Организация_Key"]
+    },
+    "sales_by_department": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_Продажи",
+      "function": "Turnovers",
+      "description": "Суммы продаж по организациям и подразделениям.",
+      "dimensions": ["Организация", "Подразделение"],
+      "fields": {
+        "Организация_Key": "guid",
+        "Подразделение_Key": "guid",
+        "СтоимостьTurnover": "number",
+        "НДСTurnover": "number",
+        "СтоимостьБезСкидокTurnover": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "Проект_Key": "guid",
+        "Подразделение_Key": "guid"
+      },
+      "required_filters": ["Организация_Key"]
+    },
+    "purchases_by_supplier": {
+      "aggregation_currency": "RUB",
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Стоимость и НДС по поставщикам сверены на контрольной неделе.",
+        "organization_scope": {
+          "period": {
+            "start": "2026-11-01",
+            "end_inclusive": "2026-11-07"
+          },
+          "fields": [
+            "Организация_Key",
+            "Контрагент_Key",
+            "СтоимостьTurnover",
+            "НДСTurnover"
+          ]
+        }
+      },
+      "entity": "AccumulationRegister_Закупки",
+      "function": "Turnovers",
+      "description": "Обороты закупок по поставщикам и организациям; сверить стоимость и НДС с ЗакупкиСКД.",
+      "dimensions": [
+        "Организация",
+        "Контрагент"
+      ],
+      "fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "СтоимостьTurnover": "number",
+        "НДСTurnover": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "Подразделение_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "purchases_by_org": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_Закупки",
+      "function": "Turnovers",
+      "description": "Обороты закупок по одной организации в управленческих рублях.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Стоимость и НДС совпали со штатным отчётом по закупкам за контрольную неделю."},
+      "dimensions": ["Организация"],
+      "fields": {"Организация_Key": "guid", "СтоимостьTurnover": "number", "НДСTurnover": "number"},
+      "filter_fields": {"Организация_Key": "guid"},
+      "required_filters": ["Организация_Key"]
+    },
+    "purchases_by_project": {
+      "entity": "AccumulationRegister_Закупки",
+      "function": "Turnovers",
+      "description": "Обороты закупок по организациям и проектам в управленческой валюте.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Стоимость и НДС по проекту сверены со штатным отчётом «Закупки» на контрольном периоде."},
+      "dimensions": ["Организация", "Проект"],
+      "fields": {"Организация_Key": "guid", "Проект": "string", "Проект_Type": "string", "СтоимостьTurnover": "number", "НДСTurnover": "number"},
+      "filter_fields": {"Организация_Key": "guid", "Проект": "guid"},
+      "required_filters": ["Организация_Key"]
+    },
+    "purchases_by_project_product": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_Закупки",
+      "function": "Turnovers",
+      "description": "Закупки по одной организации, одному проекту и номенклатуре.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Стоимость, НДС и перевод количества в базовые единицы сверены с детальным отчётом «Закупки» на контрольном периоде. Количества разных позиций не складываются."},
+      "dimensions": ["Организация", "Проект", "Номенклатура"],
+      "fields": {"Организация_Key": "guid", "Проект": "string", "Проект_Type": "string", "Номенклатура_Key": "guid",
+        "СтоимостьTurnover": "number", "НДСTurnover": "number", "КоличествоTurnover": "number"},
+      "filter_fields": {"Организация_Key": "guid", "Проект": "guid", "Номенклатура_Key": "guid", "ВидНоменклатуры_Key": "guid"},
+      "required_filters": ["Организация_Key", "Проект"]
+    },
+    "cash_balance": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_ДенежныеСредства",
+      "function": "Balance",
+      "description": "Остаток денег в валюте управленческого учета (СуммаУпрBalance) по организациям на начало указанной даты. Не смешивать с Сумма в валюте счета.",
+      "reconciliation": {
+        "mode": "sample_only",
+        "organization_scope": {
+          "period": {"as_of_start_of_day": "2026-11-08"},
+          "fields": ["Организация_Key", "СуммаУпрBalance"]
+        }
+      },
+      "dimensions": [
+        "Организация"
+      ],
+      "fields": {
+        "Организация_Key": "guid",
+        "СуммаУпрBalance": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "cash_accounts": {
+      "entity": "AccumulationRegister_ДенежныеСредства",
+      "function": "Balance",
+      "description": "Управленческие остатки по кассам и банковским счетам на начало даты. Номера счетов показаны только с маскированием.",
+      "aggregation_currency": "RUB",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Сумма банковских счетов совпала с контрольным остатком одной организации. Остатки отдельных счетов и касс отдельно не сверены."},
+      "dimensions": ["Организация", "БанковскийСчетКасса"],
+      "fields": {"Организация_Key": "guid", "БанковскийСчетКасса": "string", "БанковскийСчетКасса_Type": "string", "СуммаУпрBalance": "number"},
+      "filter_fields": {"Организация_Key": "guid"},
+      "required_filters": []
+    },
+    "cash_flow": {
+      "aggregation_currency": "RUB",
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Поступления, платежи и чистый поток в управленческих рублях сверены по статьям на контрольной неделе.",
+        "organization_scope": {
+          "period": {
+            "start": "2026-11-01",
+            "end_inclusive": "2026-11-07"
+          },
+          "fields": [
+            "Организация_Key",
+            "СтатьяДвиженияДенежныхСредств_Key",
+            "ПриходРасход",
+            "СуммаУпрTurnover"
+          ]
+        }
+      },
+      "entity": "AccumulationRegister_ДвиженияДенежныхСредств",
+      "function": "Turnovers",
+      "description": "Движение денег по статьям и направлению ПриходРасход, сумма в управленческой валюте. Внутренние переводы требуют отдельной классификации.",
+      "dimensions": [
+        "Организация",
+        "СтатьяДвиженияДенежныхСредств",
+        "ПриходРасход"
+      ],
+      "fields": {
+        "Организация_Key": "guid",
+        "СтатьяДвиженияДенежныхСредств_Key": "guid",
+        "ПриходРасход": "string",
+        "СуммаУпрTurnover": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "СтатьяДвиженияДенежныхСредств_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "cash_flow_by_direction": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_ДвиженияДенежныхСредств",
+      "function": "Turnovers",
+      "description": "Обороты денежных средств по организации и направлению в управленческих рублях.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Обороты по направлениям совпали со штатным ДДС за контрольную неделю. Внутренние переводы отдельно не исключены."},
+      "dimensions": ["Организация", "ПриходРасход"],
+      "fields": {"Организация_Key": "guid", "ПриходРасход": "string", "СуммаУпрTurnover": "number"},
+      "filter_fields": {"Организация_Key": "guid"},
+      "required_filters": ["Организация_Key"]
+    },
+    "cash_flow_by_project": {
+      "entity": "AccumulationRegister_ДвиженияДенежныхСредств",
+      "function": "Turnovers",
+      "description": "Фактическое движение денег по организации, проекту, статье и направлению.",
+      "reconciliation": {"mode": "source_only", "sample_note": "Поступления в управленческих рублях сверены со штатным отчётом по проекту на контрольном периоде. Списания пока сверены только с детализацией регистра."},
+      "dimensions": ["Организация", "Проект", "СтатьяДвиженияДенежныхСредств", "ПриходРасход"],
+      "fields": {"Организация_Key": "guid", "Проект_Key": "guid", "СтатьяДвиженияДенежныхСредств_Key": "guid", "ПриходРасход": "string", "СуммаУпрTurnover": "number"},
+      "filter_fields": {"Организация_Key": "guid", "Проект_Key": "guid", "СтатьяДвиженияДенежныхСредств_Key": "guid"},
+      "required_filters": ["Организация_Key"]
+    },
+    "payments_by_project": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_ДвиженияДенежныхСредств",
+      "function": "Turnovers",
+      "description": "Исходящие движения денег по одной организации и одному проекту.",
+      "reconciliation": {"mode": "source_only", "sample_note": "Исходящие движения сверены с разрезом статей регистра. Сверка со штатным ДДС ещё ожидается. Внутренние переводы не исключены."},
+      "dimensions": ["Организация", "Проект", "ПриходРасход"],
+      "fields": {"Организация_Key": "guid", "Проект_Key": "guid", "ПриходРасход": "string", "СуммаУпрTurnover": "number"},
+      "filter_fields": {"Организация_Key": "guid", "Проект_Key": "guid", "ПриходРасход": "string"},
+      "required_filters": ["Организация_Key", "Проект_Key", "ПриходРасход"]
+    },
+    "settlements_period": {
+      "entity": "AccumulationRegister_ВзаиморасчетыСКонтрагентами",
+      "function": "BalanceAndTurnovers",
+      "description": "Управленческие взаиморасчёты за период по организации, контрагенту и договору.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Обороты и сальдо сверены на уровне организации. Выборочная сверка договоров относится к конечному сальдо."},
+      "dimensions": ["Организация", "Контрагент", "ДоговорКонтрагента"],
+      "fields": {
+        "Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid",
+        "СуммаУпрOpeningBalance": "number", "СуммаУпрReceipt": "number",
+        "СуммаУпрExpense": "number", "СуммаУпрClosingBalance": "number"
+      },
+      "filter_fields": {"Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid"},
+      "required_filters": []
+    },
+    "settlement_documents": {
+      "entity": "AccumulationRegister_ВзаиморасчетыСКонтрагентамиПоДокументамРасчетов",
+      "function": "BalanceAndTurnovers",
+      "description": "Сальдо и обороты в валюте расчётов по документу расчётов, организации, контрагенту и договору.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Сальдо, приход и расход по документу расчётов сверены выборочно. Для разных договоров не складывать суммы без проверки валюты."},
+      "dimensions": ["Организация", "Контрагент", "ДоговорКонтрагента", "ДокументРасчетовСКонтрагентом"],
+      "fields": {
+        "Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid",
+        "ДокументРасчетовСКонтрагентом": "string", "ДокументРасчетовСКонтрагентом_Type": "string",
+        "СуммаВзаиморасчетовOpeningBalance": "number", "СуммаВзаиморасчетовReceipt": "number",
+        "СуммаВзаиморасчетовExpense": "number", "СуммаВзаиморасчетовClosingBalance": "number"
+      },
+      "filter_fields": {"Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid", "УпрУчет": "bool"},
+      "required_filters": ["УпрУчет"]
+    },
+    "settlements_counterparty_period": {
+      "entity": "AccumulationRegister_ВзаиморасчетыСКонтрагентами",
+      "function": "BalanceAndTurnovers",
+      "description": "Управленческие взаиморасчёты за период по организации и контрагенту.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Обороты и сальдо сверены на уровне организации. Итоги по отдельным контрагентам требуют профильной сверки."},
+      "dimensions": ["Организация", "Контрагент"],
+      "fields": {
+        "Организация_Key": "guid", "Контрагент_Key": "guid", "СуммаУпрOpeningBalance": "number",
+        "СуммаУпрReceipt": "number", "СуммаУпрExpense": "number", "СуммаУпрClosingBalance": "number"
+      },
+      "filter_fields": {"Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid"},
+      "required_filters": []
+    },
+    "settlements_organization_period": {
+      "aggregation_currency": "RUB",
+      "entity": "AccumulationRegister_ВзаиморасчетыСКонтрагентами",
+      "function": "BalanceAndTurnovers",
+      "description": "Управленческие взаиморасчёты за период по организации.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Начальное сальдо, приход, расход и конечное сальдо сверены на уровне организации."},
+      "dimensions": ["Организация"],
+      "fields": {
+        "Организация_Key": "guid", "СуммаУпрOpeningBalance": "number", "СуммаУпрReceipt": "number",
+        "СуммаУпрExpense": "number", "СуммаУпрClosingBalance": "number"
+      },
+      "filter_fields": {"Организация_Key": "guid", "Контрагент_Key": "guid", "ДоговорКонтрагента_Key": "guid"},
+      "required_filters": []
+    },
+    "settlements_by_contract": {
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Сверены начальное и конечное сальдо в управленческих рублях и отдельные договоры. Просрочка и классификация авансов не подтверждены."
+      },
+      "entity": "AccumulationRegister_ВзаиморасчетыСКонтрагентами",
+      "function": "Balance",
+      "description": "Сальдо взаиморасчетов по организации, контрагенту и договору, в управленческой валюте. Разделить покупательские и поставщицкие договоры перед расчетом дебиторки/кредиторки; не неттировать авансы.",
+      "dimensions": [
+        "Организация",
+        "Контрагент",
+        "ДоговорКонтрагента"
+      ],
+      "fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "ДоговорКонтрагента_Key": "guid",
+        "СуммаУпрBalance": "number"
+      },
+      "filter_fields": {
+        "Организация_Key": "guid",
+        "Контрагент_Key": "guid",
+        "ДоговорКонтрагента_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "stock_diff_free": {
+      "entity": "AccumulationRegister_СвободныеОстатки",
+      "function": "BalanceAndTurnovers",
+      "description": "Свободные остатки. Компонент анализа расхождения свободных остатков.",
+      "dimensions": ["Склад", "Номенклатура", "ХарактеристикаНоменклатуры", "СерияНоменклатуры", "Качество"],
+      "fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid", "СерияНоменклатуры_Key": "guid", "Качество_Key": "guid", "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоTurnover": "number", "КоличествоClosingBalance": "number"},
+      "filter_fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": ["Склад_Key", "Номенклатура_Key"]
+    },
+    "stock_diff_reserved": {
+      "entity": "AccumulationRegister_ТоварыВРезервеНаСкладах",
+      "function": "BalanceAndTurnovers",
+      "description": "Резерв на складах. Компонент анализа расхождения свободных остатков.",
+      "dimensions": ["Склад", "Номенклатура", "ХарактеристикаНоменклатуры", "СерияНоменклатуры"],
+      "fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid", "СерияНоменклатуры_Key": "guid", "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоTurnover": "number", "КоличествоClosingBalance": "number"},
+      "filter_fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": ["Склад_Key", "Номенклатура_Key"]
+    },
+    "stock_diff_transfer": {
+      "entity": "AccumulationRegister_ТоварыКПередачеСоСкладов",
+      "function": "BalanceAndTurnovers",
+      "description": "Товары к передаче со складов. Компонент анализа расхождения свободных остатков.",
+      "dimensions": ["Склад", "Номенклатура", "ХарактеристикаНоменклатуры", "СерияНоменклатуры", "Качество"],
+      "fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid", "СерияНоменклатуры_Key": "guid", "Качество_Key": "guid", "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоTurnover": "number", "КоличествоClosingBalance": "number"},
+      "filter_fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": ["Склад_Key", "Номенклатура_Key"]
+    },
+    "stock_diff_warehouse": {
+      "entity": "AccumulationRegister_ТоварыНаСкладах",
+      "function": "BalanceAndTurnovers",
+      "description": "Товары на складах. Компонент анализа расхождения свободных остатков.",
+      "dimensions": ["Склад", "Номенклатура", "ХарактеристикаНоменклатуры", "СерияНоменклатуры", "Качество"],
+      "fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid", "СерияНоменклатуры_Key": "guid", "Качество_Key": "guid", "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоTurnover": "number", "КоличествоClosingBalance": "number"},
+      "filter_fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": ["Склад_Key", "Номенклатура_Key"]
+    },
+    "stock_diff_retail": {
+      "entity": "AccumulationRegister_ТоварыВРознице",
+      "function": "BalanceAndTurnovers",
+      "description": "Товары в рознице. Компонент анализа расхождения свободных остатков.",
+      "dimensions": ["Склад", "Номенклатура", "ХарактеристикаНоменклатуры", "СерияНоменклатуры", "Качество"],
+      "fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid", "СерияНоменклатуры_Key": "guid", "Качество_Key": "guid", "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоTurnover": "number", "КоличествоClosingBalance": "number"},
+      "filter_fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": ["Склад_Key", "Номенклатура_Key"]
+    },
+    "warehouse_movement": {
+      "entity": "AccumulationRegister_ТоварыНаСкладах",
+      "function": "BalanceAndTurnovers",
+      "description": "Приход, расход и остатки в единицах хранения по складу и товару. Не суммировать разные единицы.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Четыре количественных показателя сверены на пяти срезах склад / товар в ведомости по складам."},
+      "dimensions": ["Склад", "Номенклатура", "ХарактеристикаНоменклатуры", "СерияНоменклатуры", "Качество"],
+      "fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid", "СерияНоменклатуры_Key": "guid", "Качество_Key": "guid", "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоClosingBalance": "number"},
+      "filter_fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid"},
+      "required_filters": []
+    },
+    "warehouse_reserve": {
+      "entity": "AccumulationRegister_ТоварыВРезервеНаСкладах",
+      "function": "Balance",
+      "description": "Остаток резерва в единицах хранения по складу, товару, характеристике и серии.",
+      "reconciliation": {"mode": "source_only", "sample_note": "Показан отдельный ресурс резерва. Индивидуальные значения в штатной ведомости ещё не сверены. Доступность товара и обеспеченность заказа по нему не рассчитываются."},
+      "dimensions": ["Склад", "Номенклатура", "ХарактеристикаНоменклатуры", "СерияНоменклатуры"],
+      "fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid", "СерияНоменклатуры_Key": "guid", "КоличествоBalance": "number"},
+      "filter_fields": {"Склад_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": []
+    },
+    "warehouse_balance": {
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Количество физического остатка сверено выборочно по складу и товару."
+      },
+      "entity": "AccumulationRegister_ТоварыНаСкладах",
+      "function": "Balance",
+      "description": "Физический остаток товара по складу, номенклатуре, характеристике, серии и качеству; без денежной оценки и без суммирования неоднородных единиц.",
+      "dimensions": [
+        "Склад",
+        "Номенклатура",
+        "ХарактеристикаНоменклатуры",
+        "СерияНоменклатуры",
+        "Качество"
+      ],
+      "fields": {
+        "Склад_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "ХарактеристикаНоменклатуры_Key": "guid",
+        "СерияНоменклатуры_Key": "guid",
+        "Качество_Key": "guid",
+        "КоличествоBalance": "number"
+      },
+      "filter_fields": {
+        "Склад_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "ХарактеристикаНоменклатуры_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "free_stock": {
+      "reconciliation": {
+        "mode": "source_only",
+        "sample_note": "Показаны исходные ресурсы регистра «Свободные остатки». Колонка «Расхождение» стандартного отчёта УПП рассчитывается отдельно по пяти регистрам и не равна этим ресурсам."
+      },
+      "entity": "AccumulationRegister_СвободныеОстатки",
+      "function": "Balance",
+      "description": "Свободные остатки: сверить актуальность регистра и резервов с учетом заказов.",
+      "dimensions": [
+        "Склад",
+        "Номенклатура",
+        "ХарактеристикаНоменклатуры",
+        "СерияНоменклатуры",
+        "Качество"
+      ],
+      "fields": {
+        "Склад_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "ХарактеристикаНоменклатуры_Key": "guid",
+        "СерияНоменклатуры_Key": "guid",
+        "Качество_Key": "guid",
+        "КоличествоBalance": "number",
+        "КоличествоСУчетомСерииBalance": "number"
+      },
+      "filter_fields": {
+        "Склад_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "ХарактеристикаНоменклатуры_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "customer_order_period": {
+      "entity": "AccumulationRegister_ЗаказыПокупателей",
+      "function": "BalanceAndTurnovers",
+      "description": "Начальный остаток, приход, расход и конечный остаток заказов покупателей. Расход регистра не является подтверждением оплаты.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Восемь показателей количества и управленческой суммы совпали на пяти строках с ненулевыми движениями. Закрытие, отмена и отгрузка не классифицируются одним расходом."},
+      "dimensions": ["ДоговорКонтрагента", "ЗаказПокупателя", "Номенклатура", "ХарактеристикаНоменклатуры"],
+      "fields": {"ДоговорКонтрагента_Key": "guid", "ЗаказПокупателя": "string", "ЗаказПокупателя_Type": "string", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid",
+        "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоClosingBalance": "number",
+        "СуммаУпрOpeningBalance": "number", "СуммаУпрReceipt": "number", "СуммаУпрExpense": "number", "СуммаУпрClosingBalance": "number"},
+      "filter_fields": {"ДоговорКонтрагента_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": []
+    },
+    "customer_order_balance": {
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Количество и сумма управленческого учёта сверены по отдельным строкам заказов покупателей."
+      },
+      "entity": "AccumulationRegister_ЗаказыПокупателей",
+      "function": "Balance",
+      "description": "Невыполненный остаток заказов покупателей по договору, заказу, товару/характеристике. Исторический остаток без выдуманного статуса.",
+      "dimensions": [
+        "ДоговорКонтрагента",
+        "ЗаказПокупателя",
+        "Номенклатура",
+        "ХарактеристикаНоменклатуры"
+      ],
+      "fields": {
+        "ДоговорКонтрагента_Key": "guid",
+        "ЗаказПокупателя": "string",
+        "ЗаказПокупателя_Type": "string",
+        "Номенклатура_Key": "guid",
+        "ХарактеристикаНоменклатуры_Key": "guid",
+        "КоличествоBalance": "number",
+        "СуммаУпрBalance": "number"
+      },
+      "filter_fields": {
+        "ДоговорКонтрагента_Key": "guid",
+        "Номенклатура_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "supplier_order_period": {
+      "entity": "AccumulationRegister_ЗаказыПоставщикам",
+      "function": "BalanceAndTurnovers",
+      "description": "Начальный остаток, приход, расход и конечный остаток заказов поставщикам. Расход регистра не является подтверждением приёмки или оплаты.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Восемь показателей количества и управленческой суммы совпали на пяти строках с ненулевыми движениями. Статус поставки не выводится из одного ресурса."},
+      "dimensions": ["ДоговорКонтрагента", "ЗаказПоставщику", "Номенклатура", "ХарактеристикаНоменклатуры"],
+      "fields": {"ДоговорКонтрагента_Key": "guid", "ЗаказПоставщику": "string", "ЗаказПоставщику_Type": "string", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid",
+        "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоClosingBalance": "number",
+        "СуммаУпрOpeningBalance": "number", "СуммаУпрReceipt": "number", "СуммаУпрExpense": "number", "СуммаУпрClosingBalance": "number"},
+      "filter_fields": {"ДоговорКонтрагента_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": []
+    },
+    "supplier_order_balance": {
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Количество и сумма управленческого учёта сверены по отдельным строкам заказов поставщикам."
+      },
+      "entity": "AccumulationRegister_ЗаказыПоставщикам",
+      "function": "Balance",
+      "description": "Невыполненный остаток заказов поставщикам по договору, заказу и товару.",
+      "dimensions": [
+        "ДоговорКонтрагента",
+        "ЗаказПоставщику",
+        "Номенклатура",
+        "ХарактеристикаНоменклатуры"
+      ],
+      "fields": {
+        "ДоговорКонтрагента_Key": "guid",
+        "ЗаказПоставщику": "string",
+        "ЗаказПоставщику_Type": "string",
+        "Номенклатура_Key": "guid",
+        "ХарактеристикаНоменклатуры_Key": "guid",
+        "КоличествоBalance": "number",
+        "СуммаУпрBalance": "number"
+      },
+      "filter_fields": {
+        "ДоговорКонтрагента_Key": "guid",
+        "Номенклатура_Key": "guid"
+      },
+      "required_filters": []
+    },
+    "production_order_period": {
+      "entity": "AccumulationRegister_ЗаказыНаПроизводство",
+      "function": "BalanceAndTurnovers",
+      "description": "Начальный остаток, приход, расход, оборот и конечный остаток производственных заказов по подразделению. Расход регистра не удостоверяет фактический выпуск или завершение заказа.",
+      "reconciliation": {"mode": "sample_only", "sample_note": "Пять показателей совпали на шести строках штатного отчёта, включая начальные остатки без движения. Количество приведено в единицах регистра и не суммируется между изделиями."},
+      "dimensions": ["Подразделение", "ЗаказНаПроизводство", "Номенклатура", "ХарактеристикаНоменклатуры"],
+      "fields": {"Подразделение_Key": "guid", "ЗаказНаПроизводство_Key": "guid", "Номенклатура_Key": "guid", "ХарактеристикаНоменклатуры_Key": "guid",
+        "КоличествоOpeningBalance": "number", "КоличествоReceipt": "number", "КоличествоExpense": "number", "КоличествоTurnover": "number", "КоличествоClosingBalance": "number"},
+      "filter_fields": {"Подразделение_Key": "guid", "ЗаказНаПроизводство_Key": "guid", "Номенклатура_Key": "guid"},
+      "required_filters": ["Подразделение_Key"]
+    },
+    "production_order_balance": {
+      "reconciliation": {
+        "mode": "sample_only",
+        "sample_note": "Количество сверено по отдельным строкам производственных заказов."
+      },
+      "entity": "AccumulationRegister_ЗаказыНаПроизводство",
+      "function": "Balance",
+      "description": "Невыполненный объем производственных заказов по заказу и товару; актуальный статус смотреть в production_orders и production_statuses.",
+      "dimensions": [
+        "Подразделение",
+        "ЗаказНаПроизводство",
+        "Номенклатура",
+        "ХарактеристикаНоменклатуры"
+      ],
+      "fields": {
+        "Подразделение_Key": "guid",
+        "ЗаказНаПроизводство_Key": "guid",
+        "Номенклатура_Key": "guid",
+        "ХарактеристикаНоменклатуры_Key": "guid",
+        "КоличествоBalance": "number"
+      },
+      "filter_fields": {
+        "Подразделение_Key": "guid",
+        "ЗаказНаПроизводство_Key": "guid",
+        "Номенклатура_Key": "guid"
+      },
+      "required_filters": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=SIB — обработчик управленческого помощника УПП
+After=network.target
+
+[Service]
+Type=simple
+# Перед включением укажите пользователя и корень сайта фактической установки.
+User=bitrix
+Group=bitrix
+WorkingDirectory=/home/bitrix/www
+# При необходимости добавьте флаги -d extension=... для установленных, но не загружаемых PHP-расширений.
+ExecStart=/usr/bin/php /home/bitrix/www/local/modules/sib.management/bin/worker.php /home/bitrix/www
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+# Не ограничивайте пути портала до проверки фактической установки Битрикса.
+
+[Install]
+WantedBy=multi-user.target

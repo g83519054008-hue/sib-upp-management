@@ -1,0 +1,63 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/mcp_native.php';
+use Sib\Management\{McpReadTools,McpReader,McpToolAdapter,McpSelectionOverflow};
+function addFixtureEntity(string &$xml,string $name,array $props):void {
+    $def='<EntityType Name="'.$name.'"><Key><PropertyRef Name="Ref_Key"/></Key>';
+    foreach ($props as $k=>$type) $def.='<Property Name="'.$k.'" Type="Edm.'.$type.'"/>';
+    $def.='</EntityType>';
+    $xml=str_replace('<EntityContainer Name="Container">',$def.'<EntityContainer Name="Container"><EntitySet Name="'.$name.'" EntityType="StandardODATA.'.$name.'"/>',$xml);
+}
+$fixture=$xml;
+$base=['Ref_Key'=>'Guid','Description'=>'String','IsFolder'=>'Boolean','DeletionMark'=>'Boolean'];
+addFixtureEntity($fixture,'Catalog_Номенклатура',$base+['Артикул'=>'String','Parent_Key'=>'Guid']);
+addFixtureEntity($fixture,'Catalog_Склады',$base+['Parent_Key'=>'Guid','ТипСклада'=>'String']);
+addFixtureEntity($fixture,'Catalog_Пользователи',$base+['Недействителен'=>'Boolean']);
+addFixtureEntity($fixture,'Catalog_Контрагенты',$base+['ИНН'=>'String','Покупатель'=>'Boolean','Поставщик'=>'Boolean']);
+addFixtureEntity($fixture,'Catalog_Валюты',$base);
+addFixtureEntity($fixture,'Catalog_ДоговорыКонтрагентов',$base+['Owner_Key'=>'Guid','Организация_Key'=>'Guid']);
+$doc=['Ref_Key'=>'Guid','Date'=>'DateTime','Number'=>'String','Posted'=>'Boolean','DeletionMark'=>'Boolean','СуммаДокумента'=>'Decimal','ВалютаДокумента_Key'=>'Guid','Контрагент_Key'=>'Guid','Организация_Key'=>'Guid','ДоговорКонтрагента_Key'=>'Guid'];
+addFixtureEntity($fixture,'Document_РеализацияТоваровУслуг',$doc);
+addFixtureEntity($fixture,'Document_ПоступлениеТоваровУслуг',$doc);
+$catalogRows=[['Ref_Key'=>$org,'Description'=>'Материалы','IsFolder'=>true,'ExtraSecret'=>'not selected'],['Ref_Key'=>$product,'Description'=>'Болт М18','Артикул'=>'A-18','ExtraSecret'=>'not selected','IsFolder'=>false,'Parent_Key'=>$org],['Ref_Key'=>$other,'Description'=>'Гайка','IsFolder'=>false,'Parent_Key'=>$org]];
+$od=new NativeFixture($fixture,[['value'=>$catalogRows],['value'=>[['Ref_Key'=>$org,'Description'=>'Склад 1','IsFolder'=>false]]],['value'=>[['Ref_Key'=>$org,'Description'=>'Иван','Недействителен'=>true],['Ref_Key'=>$other,'Description'=>'Пётр']]],['value'=>[['Ref_Key'=>$other,'Description'=>'Поставщик','Поставщик'=>true]]],['value'=>[['Ref_Key'=>$other,'Description'=>'Поставщик']]],['value'=>[['Ref_Key'=>$product,'Description'=>'Основной договор','Owner_Key'=>$other]]]]);
+$reader=new McpReader($od,$cfg);
+$tools=new McpReadTools($reader);
+$r=$tools->execute('read_catalog_list_items',['query'=>'М18','group'=>'Материалы'],$today);
+checkMcp(count($r['found']['rows'])===1&&$r['found']['rows'][0]['path']==='Материалы'&&!isset($r['found']['rows'][0]['ExtraSecret']),'Item query and folder traversal');
+$r=$tools->execute('read_catalog_list_warehouses',[],$today);
+checkMcp(count($r['found']['rows'])===1,'Warehouse without movement is listed');
+$r=$tools->execute('read_catalog_list_users',[],$today);
+checkMcp(count($r['found']['rows'])===1&&$r['found']['rows'][0]['Description']==='Пётр','Published inactive user flag');
+$r=$tools->execute('read_counterparty_find_counterparty',['query'=>'1234567890'],$today);
+checkMcp(count($r['found']['rows'])===1&&str_contains(rawurldecode($od->calls[3][1]),"ИНН eq '1234567890'"),'Lookup by user-supplied INN');
+$r=$tools->execute('read_counterparty_get_counterparty',['ref'=>$other],$today);
+checkMcp($r['found']['rows'][0]['Description']==='Поставщик','Counterparty card');
+$r=$tools->execute('read_counterparty_list_contracts',['counterpartyRef'=>$other],$today);
+checkMcp($r['found']['rows'][0]['Description']==='Основной договор','Counterparty contracts');
+$docrow=fn($id,$currency,$amount)=>['Ref_Key'=>$id,'Date'=>'2026-11-01T10:00:00','СуммаДокумента'=>$amount,'ВалютаДокумента_Key'=>$currency];
+$rows=[$docrow($org,$product,'12.30'),$docrow($product,$other,'3.40'),$docrow($other,$product,'0.20')];
+$od=new NativeFixture($fixture,[['value'=>$rows],['value'=>[['Ref_Key'=>$product,'Description'=>'RUB'],['Ref_Key'=>$other,'Description'=>'USD']]]]);
+$tools=new McpReadTools(new McpReader($od,$cfg));
+$r=$tools->execute('read_analytics_get_sales',['from'=>'2026-11-01','to'=>'2026-11-30','organization'=>$org],$today);
+checkMcp($r['summary']['documents']===3&&array_column($r['summary']['totalsByCurrency'],'sum','currency')===['RUB'=>'12.50','USD'=>'3.40'],'Posted totals exact and currency separate');
+checkMcp(str_contains(rawurldecode($od->calls[0][1]),'Posted eq true')&&str_contains(rawurldecode($od->calls[0][1]),"Date le datetime'2026-11-30T23:59:59'"),'Posted document period filters');
+$od=new NativeFixture($fixture,[['value'=>[$docrow($org,$product,'12.30')+['Number'=>'001','Posted'=>true]]]]);
+$tools=new McpReadTools(new McpReader($od,$cfg));
+$r=$tools->execute('read_counterparty_get_supplier_history',['ref'=>$other,'from'=>'2026-11-01','to'=>'2026-11-30'],$today);
+checkMcp(count($r['found']['rows'])===1&&$r['found']['rows'][0]['entitySet']==='Document_ПоступлениеТоваровУслуг','Supplier history actual UPP document');
+$od=new NativeFixture($fixture,[]);
+$adapter=new McpToolAdapter(new McpReader($od,$cfg));
+$defs=$adapter->definitions();
+$names=array_column(array_column($defs,'function'),'name');
+checkMcp(count(array_filter($names,static fn($n)=>str_starts_with($n,'read_')))===25,'25 upstream-style reading names');
+checkMcp(!in_array('upp_run_template',$names,true)&&!in_array('upp_list_templates',$names,true)&&!array_filter($names,static fn($n)=>str_starts_with($n,'write_')),'No legacy dispatcher or write tool');
+$r=$adapter->execute('read_system_health_check',[],$today,$guard);
+checkMcp($r['status']==='ok'&&$r['readOnly']===true,'Profile-free metadata health');
+$r=$adapter->execute('read_system_list_databases',[],$today,$guard);
+checkMcp(count($r['databases'])===1&&!isset($r['databases'][0]['password']),'One configured database without credentials');
+$od=new NativeFixture($fixture,[['value'=>array_fill(0,1001,['Amount'=>'1'])]]);
+$reader=new McpReader($od,$cfg+['analytics_max_rows'=>1000]);
+try {$reader->aggregateRows('InformationRegister_Test',['select'=>['Amount']]);throw new RuntimeException('Partial totals accepted');}
+catch(McpSelectionOverflow $e){checkMcp(true,'Analytics overflow never emits partial totals');}
+echo "Extended upstream read checks complete.\n";
