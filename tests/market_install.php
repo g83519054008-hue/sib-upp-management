@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace Bitrix\Main {
     final class ModuleManager {
         public static bool $installed=false;
-        public static function isModuleInstalled(string $id): bool { return self::$installed; }
+        public static bool $legacyInstalled=false;
+        public static function isModuleInstalled(string $id): bool { return $id === 'sib.management' ? self::$legacyInstalled : self::$installed; }
         public static function registerModule(string $id): void { self::$installed=true; }
         public static function unRegisterModule(string $id): void { self::$installed=false; }
     }
@@ -56,7 +57,7 @@ namespace {
     use Sib\Management\{Bot, Config, Queue};
     class CModule {}
     define('B_PROLOG_INCLUDED', true);
-    $modulePath=$argv[1]??__DIR__.'/../module/sib.management';
+    $modulePath=$argv[1]??__DIR__.'/../module/ooosib.management';
     require $modulePath.'/install/index.php';
     function expect(bool $ok,string $label): void {
         if (!$ok) { throw new RuntimeException('FAIL '.$label); }
@@ -65,7 +66,11 @@ namespace {
     function rejected(callable $fn): bool {
         try { $fn(); return false; } catch (RuntimeException) { return true; }
     }
-    $m=new sib_management();
+    $m=new ooosib_management();
+    expect($m->MODULE_ID==='ooosib.management','Marketplace module ID');
+    ModuleManager::$legacyInstalled=true;
+    expect(rejected(fn()=>$m->DoInstall()) && !ModuleManager::$installed && Bot::$calls===0,'legacy module blocks parallel installation');
+    ModuleManager::$legacyInstalled=false;
     expect($m->MODULE_VERSION==='0.3.6' && $m->PARTNER_URI==='https://sib74.ru','version and vendor URL');
     Loader::$missing=['disk'];
     expect(rejected(fn()=>$m->DoInstall()) && !ModuleManager::$installed && Bot::$calls===0,'missing IM/Disk fails before registration');

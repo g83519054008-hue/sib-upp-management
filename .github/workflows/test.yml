@@ -22,8 +22,8 @@ jobs:
         run: find module config tests -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
       - name: Установка зависимостей
         run: |
-          composer install --working-dir=module/sib.management --no-dev --no-interaction --prefer-dist
-          composer check-platform-reqs --working-dir=module/sib.management --no-dev
+          composer install --working-dir=module/ooosib.management --no-dev --no-interaction --prefer-dist
+          composer check-platform-reqs --working-dir=module/ooosib.management --no-dev
       - name: Проверка чтения, расчётов, очереди, контекста и Excel
         run: |
           php tests/run.php
@@ -46,8 +46,8 @@ jobs:
           tools: composer:v2
       - name: Production-зависимости и проверка уязвимостей
         run: |
-          composer install --working-dir=module/sib.management --no-dev --no-interaction --prefer-dist
-          composer audit --working-dir=module/sib.management --locked --no-dev --no-interaction
+          composer install --working-dir=module/ooosib.management --no-dev --no-interaction --prefer-dist
+          composer audit --working-dir=module/ooosib.management --locked --no-dev --no-interaction
       - name: Сборка и проверка архива
         run: |
           python3 scripts/build_market.py

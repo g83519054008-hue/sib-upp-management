@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = ROOT / "module/sib.management"
+MODULE = ROOT / "module/ooosib.management"
 
 def build(output: Path) -> None:
     lock = json.loads((MODULE / "composer.lock").read_text())

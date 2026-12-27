@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/../module/sib.management/lib/Queue.php';
-require __DIR__ . '/../module/sib.management/lib/Report.php';
-require __DIR__ . '/../module/sib.management/lib/Excel.php';
-require __DIR__ . '/../module/sib.management/vendor/autoload.php';
+require __DIR__ . '/../module/ooosib.management/lib/Queue.php';
+require __DIR__ . '/../module/ooosib.management/lib/Report.php';
+require __DIR__ . '/../module/ooosib.management/lib/Excel.php';
+require __DIR__ . '/../module/ooosib.management/vendor/autoload.php';
 use Sib\Management\Excel;
 use Sib\Management\Report;
 use PhpOffice\PhpSpreadsheet\IOFactory;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 use Sib\Management\{Config,Diagnostics,Queue};
 
 foreach (['Config','Queue','CapabilityGate','Report','DocumentCatalog','ReportRequest','Diagnostics'] as $name) {
-    require_once __DIR__.'/../module/sib.management/lib/'.$name.'.php';
+    require_once __DIR__.'/../module/ooosib.management/lib/'.$name.'.php';
 }
 function contextCheck(bool $ok,string $label): void
 {

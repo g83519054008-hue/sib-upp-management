@@ -60,7 +60,7 @@ final class Bot
             (new Queue())->enqueue((int)$messageId,$user,$id);
         } catch (\Throwable) {
             // Callback must not crash or delay sending a regular IM message.
-            error_log('sib.management: unable to process a bot message');
+            error_log('ooosib.management: unable to process a bot message');
         }
         return true;
     }
@@ -143,7 +143,7 @@ final class Bot
         try {
             ImBot::startWriting(['BOT_ID'=>$job['bot'],'MODULE_ID'=>Config::MODULE],(string)$job['user']);
         } catch (\Throwable) {
-            error_log('sib.management: unable to send typing indicator');
+            error_log('ooosib.management: unable to send typing indicator');
         }
         self::flushPull();
     }
@@ -165,10 +165,10 @@ final class Bot
                 restore_error_handler();
             }
             if ($warned || $sent === false) {
-                error_log('sib.management: Push & Pull reported a transport error');
+                error_log('ooosib.management: Push & Pull reported a transport error');
             }
         } catch (\Throwable) {
-            error_log('sib.management: Push & Pull flush failed');
+            error_log('ooosib.management: Push & Pull flush failed');
         }
     }
 

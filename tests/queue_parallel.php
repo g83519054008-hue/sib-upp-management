@@ -15,7 +15,7 @@ try {
     }
     PHP;
     foreach ([11,22,33] as $user) {
-        $process = proc_open([PHP_BINARY,'-r',$jobCode,__DIR__.'/../module/sib.management/lib/Queue.php',
+        $process = proc_open([PHP_BINARY,'-r',$jobCode,__DIR__.'/../module/ooosib.management/lib/Queue.php',
             $parallelDir,(string)$user],[0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']],$pipes);
         if (!is_resource($process)) { throw new RuntimeException('Cannot start queue test child'); }
         fclose($pipes[0]);

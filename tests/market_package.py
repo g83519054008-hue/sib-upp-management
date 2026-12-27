@@ -19,8 +19,8 @@ with tempfile.TemporaryDirectory() as temp:
         assert ".last_version/config/.env.example" in names
         z.extractall(temp)
     module = temp / ".last_version"
-    assert (module / "install/version.php").read_bytes() == (root / "module/sib.management/install/version.php").read_bytes()
-    for path in (root / "module/sib.management/lib").glob("*.php"):
+    assert (module / "install/version.php").read_bytes() == (root / "module/ooosib.management/install/version.php").read_bytes()
+    for path in (root / "module/ooosib.management/lib").glob("*.php"):
         assert path.read_bytes() == (module / "lib" / path.name).read_bytes()
     env = dict(line.split("=", 1) for line in (module / "config/.env.example").read_text().splitlines() if line and not line.startswith("#"))
     assert env["SIB_ENABLED"] == env["AI_ALLOW_DATA_TO_AI"] == "false"
@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as temp:
     (portal / "bitrix/modules/main/include").mkdir(parents=True)
     (portal / "bitrix/modules/main/include/prolog_before.php").touch()
     import shutil
-    installed = portal / "bitrix/modules/sib.management"
+    installed = portal / "bitrix/modules/ooosib.management"
     shutil.copytree(module, installed)
     worker = installed / "bin/worker.php"
     script = module / "deploy/prepare-market.sh"
@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as temp:
         user = "nobody"
     args = ["bash", str(script), "--plan", str(portal), user, php]
     subprocess.run(args, check=True)
-    local = portal / "local/modules/sib.management"
+    local = portal / "local/modules/ooosib.management"
     local.mkdir(parents=True)
     (local / "bin").mkdir()
     (local / "bin/worker.php").touch()

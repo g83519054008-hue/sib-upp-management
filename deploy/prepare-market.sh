@@ -22,7 +22,7 @@ uid=$(id -u "$user") || fail 'Пользователь не найден.'
 group=$(id -gn "$user")
 [[ $group =~ ^[a-zA-Z_][a-zA-Z0-9_-]*$ ]] || fail 'Недопустимое имя группы.'
 modules=()
-for candidate in "$root/bitrix/modules/sib.management" "$root/local/modules/sib.management"; do
+for candidate in "$root/bitrix/modules/ooosib.management" "$root/local/modules/ooosib.management"; do
     if [[ -f "$candidate/bin/worker.php" ]]; then modules+=("$candidate"); fi
 done
 [[ ${#modules[@]} -eq 1 ]] || fail 'Должна быть ровно одна установленная копия модуля.'

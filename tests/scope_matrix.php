@@ -3,7 +3,7 @@ declare(strict_types=1);
 use Sib\Management\{OData,Transport,UpstreamError};
 
 foreach (['Config','Transport','OData'] as $name) {
-    require_once __DIR__.'/../module/sib.management/lib/'.$name.'.php';
+    require_once __DIR__.'/../module/ooosib.management/lib/'.$name.'.php';
 }
 
 final class ScopeMatrixTransport implements Transport

@@ -1,4 +1,4 @@
-/module/sib.management/vendor
+/module/ooosib.management/vendor
 /config/config.php
 /.env
 *.zip

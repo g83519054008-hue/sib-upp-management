@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Sib\Management {
     final class Config
     {
-        public const MODULE='sib.management', CODE='upp_management', CONTEXT_TTL=900;
+        public const MODULE='ooosib.management', CODE='upp_management', CONTEXT_TTL=900;
         public static array $cfg=['enabled'=>true,'allowed_users'=>[7]];
         public static function load():array { return self::$cfg; }
         public static function allowed(array $cfg,int $user):bool {
@@ -48,7 +48,7 @@ namespace Bitrix\Im\V2 {
 namespace Bitrix\Im {
     final class Bot {
         public static array $sent=[];
-        public static array $registration=['MODULE_ID'=>'sib.management','CODE'=>'upp_management'];
+        public static array $registration=['MODULE_ID'=>'ooosib.management','CODE'=>'upp_management'];
         public static function getCache(int $id):array { return self::$registration; }
         public static function addMessage(array $bot,array $message):int { self::$sent[]=[$bot,$message]; return 123; }
     }
@@ -65,8 +65,8 @@ namespace {
         private function __construct(private int $id) {}
         public function Fetch():array|false { return self::$users[$this->id]??false; }
     }
-    require __DIR__.'/../module/sib.management/lib/Diagnostics.php';
-    require __DIR__.'/../module/sib.management/lib/Bot.php';
+    require __DIR__.'/../module/ooosib.management/lib/Diagnostics.php';
+    require __DIR__.'/../module/ooosib.management/lib/Bot.php';
     function verifyBot(bool $ok,string $label):void { if (!$ok) throw new RuntimeException('FAIL '.$label); echo 'PASS '.$label."\n"; }
     function receive(int $id,int $user,string $text,array $overrides=[],array $record=[]):void {
         Message::$records[$id]=$record+['author'=>$user,'chat'=>new PrivateChat($user,99),'text'=>$text];
@@ -90,7 +90,7 @@ namespace {
     receive(1,8,'Покажи продажи');
     verifyBot(count(ImStub::$sent)===1&&Queue::$jobs===[],'Unlisted active human receives one local denial, no queue');
     [$bot,$message]=ImStub::$sent[0];
-    verifyBot($bot===['BOT_ID'=>99,'MODULE_ID'=>'sib.management']&&$message['DIALOG_ID']==='8'
+    verifyBot($bot===['BOT_ID'=>99,'MODULE_ID'=>'ooosib.management']&&$message['DIALOG_ID']==='8'
         &&$message['MESSAGE']==='У вас нет доступа к управленческому помощнику. Для получения доступа обратитесь в обслуживающую организацию.','Denial is addressed to the real sender and contains only fixed text');
     receive(2,8,'/help'); receive(3,8,'/check');
     verifyBot(count(ImStub::$sent)===3&&Queue::$jobs===[],'Unauthorized commands never run help, checks or tools');

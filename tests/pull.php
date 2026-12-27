@@ -52,7 +52,7 @@ namespace {
     use Bitrix\Pull\Event;
     use Sib\Management\Bot;
 
-    require_once __DIR__ . '/../module/sib.management/lib/Bot.php';
+    require_once __DIR__ . '/../module/ooosib.management/lib/Bot.php';
     $job = ['bot'=>99,'user'=>22];
     Bot::typing($job);
     check(ImStub::$calls === ['typing','flush'], 'typing flushes before the worker starts the report');

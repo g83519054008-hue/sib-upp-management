@@ -63,7 +63,7 @@ PHP-модуль: доступ к боту, очередь и контекст
 
 Подробная инструкция: [установка, настройка, диагностика и восстановление](docs/operations.md).
 
-1. Скопируйте модуль из `module/sib.management/` в каталог `local/modules/sib.management/` вашей установки Битрикс24.
+1. Скопируйте модуль из `module/ooosib.management/` в каталог `local/modules/ooosib.management/` вашей установки Битрикс24.
 2. Установите зависимости Composer в каталоге модуля.
 3. Подготовьте защищённую конфигурацию по примеру `.env.example`. Укажите свой портал, ID пользователей, API ИИ и OData. Ключи и пароли не добавляйте в Git.
 4. Зарегистрируйте бота через CLI-установщик.
@@ -77,7 +77,7 @@ PHP-модуль: доступ к боту, очередь и контекст
 Модуль протестирован на синтетических ответах OData и ИИ. Реальные суммы и доступность источников на конкретной базе необходимо независимо сверять с 1С. Автоматические тесты не заменяют приёмку на своей базе и проверку модели ИИ.
 
 ```bash
-composer install --working-dir=module/sib.management --no-dev --no-interaction
+composer install --working-dir=module/ooosib.management --no-dev --no-interaction
 php tests/run.php
 for suite in capabilities context scope_matrix mcp_native mcp_read_tools verified_templates bot_commands excel; do
   php "tests/${suite}.php" || exit 1
@@ -88,4 +88,6 @@ done
 
 ## Лицензия
 
-MIT: [LICENSE](LICENSE). Условия лицензии исходного проекта 1c-odata-mcp сохранены в [THIRD-PARTY-1c-odata-mcp-LICENSE.txt](module/sib.management/THIRD-PARTY-1c-odata-mcp-LICENSE.txt).
+MIT: [LICENSE](LICENSE). Условия лицензии исходного проекта 1c-odata-mcp сохранены в [THIRD-PARTY-1c-odata-mcp-LICENSE.txt](module/ooosib.management/THIRD-PARTY-1c-odata-mcp-LICENSE.txt).
+
+Для варианта Маркета используется ID `ooosib.management`. Не устанавливайте одновременно с ранее установленным `sib.management`: требуется отдельная миграция.

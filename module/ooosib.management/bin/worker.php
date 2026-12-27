@@ -12,10 +12,10 @@ try {
     // до формирования контекста CLI-запроса Битриксом.
     $_SERVER = array_replace($_SERVER,Config::portalServerVars(Config::load()));
 } catch (Throwable) {
-    error_log('sib.management: portal origin unavailable for CLI file links');
+    error_log('ooosib.management: portal origin unavailable for CLI file links');
 }
 require __DIR__ . '/bootstrap.php';
-if (!\Bitrix\Main\Loader::includeModule('im') || !\Bitrix\Main\Loader::includeModule('sib.management')) {
+if (!\Bitrix\Main\Loader::includeModule('im') || !\Bitrix\Main\Loader::includeModule('ooosib.management')) {
     fwrite(STDERR,"Модуль не установлен\n"); exit(2);
 }
 $queue = new Queue();

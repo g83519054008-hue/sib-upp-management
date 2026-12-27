@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 use Sib\Management\CapabilityGate;
-require __DIR__.'/../module/sib.management/lib/CapabilityGate.php';
+require __DIR__.'/../module/ooosib.management/lib/CapabilityGate.php';
 
 $map=json_decode(file_get_contents(__DIR__.'/../config/upp13.capabilities.json'),true,64,JSON_THROW_ON_ERROR);
 $profile=json_decode(file_get_contents(__DIR__.'/../config/upp13.sources.json'),true,64,JSON_THROW_ON_ERROR);

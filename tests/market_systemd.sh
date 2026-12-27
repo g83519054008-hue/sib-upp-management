@@ -15,7 +15,7 @@ unzip -q "$archive" -d "$tmp"
 portal="$tmp/portal"
 mkdir -p "$portal/bitrix/modules/main/include" "$portal/bitrix/modules"
 touch "$portal/bitrix/modules/main/include/prolog_before.php"
-cp -a "$tmp/.last_version" "$portal/bitrix/modules/sib.management"
+cp -a "$tmp/.last_version" "$portal/bitrix/modules/ooosib.management"
 script="$tmp/.last_version/deploy/prepare-market.sh"
 sudo bash "$script" --prepare "$portal" "$(id -un)" "$(command -v php)"
 sudo test -f /etc/sib-upp-management/.env

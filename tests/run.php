@@ -3,7 +3,7 @@ declare(strict_types=1);
 use Sib\Management\{Config,CurlTransport,OData,Queue,ReportRequest,Tools,Transport};
 
 foreach (['Config','Transport','OData','Report','Tools','CapabilityGate','DocumentCatalog','DocumentReport','ReportRequest','ManagedReport','Queue','Diagnostics'] as $name) {
-    require __DIR__ . '/../module/sib.management/lib/' . $name . '.php';
+    require __DIR__ . '/../module/ooosib.management/lib/' . $name . '.php';
 }
 final class FakeTransport implements Transport
 {

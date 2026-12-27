@@ -3,9 +3,9 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) { return; }
 use Bitrix\Main\ModuleManager;
 use Bitrix\Main\Loader;
 
-class sib_management extends CModule
+class ooosib_management extends CModule
 {
-    public $MODULE_ID = 'sib.management';
+    public $MODULE_ID = 'ooosib.management';
     public $MODULE_VERSION;
     public $MODULE_VERSION_DATE;
     public $MODULE_NAME = 'SIB Управленческий помощник';
@@ -22,6 +22,10 @@ class sib_management extends CModule
 
     private function preflight(): void
     {
+        // Версия Маркета имеет отдельный идентификатор. Не устанавливать поверх ручной версии: общие каталоги и бот.
+        if (ModuleManager::isModuleInstalled('sib.management')) {
+            throw new DomainException('Уже установлен модуль sib.management. Для перехода на версию Маркета нужна отдельная миграция администратором.');
+        }
         if (PHP_VERSION_ID < 80200 || PHP_INT_SIZE < 8) {
             throw new DomainException('Требуется PHP 8.2 или новее (64-разрядный).');
         }

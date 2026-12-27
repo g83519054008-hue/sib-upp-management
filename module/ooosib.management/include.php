@@ -1,6 +1,6 @@
 <?php
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) { return; }
-\Bitrix\Main\Loader::registerAutoLoadClasses('sib.management', [
+\Bitrix\Main\Loader::registerAutoLoadClasses('ooosib.management', [
     'Sib\\Management\\Config' => 'lib/Config.php',
     'Sib\\Management\\Transport' => 'lib/Transport.php',
     'Sib\\Management\\MetadataTransport' => 'lib/Transport.php',

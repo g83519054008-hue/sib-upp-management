@@ -4,7 +4,7 @@ namespace Sib\Management;
 
 final class Config
 {
-    public const MODULE = 'sib.management';
+    public const MODULE = 'ooosib.management';
     public const CODE = 'upp_management';
     public const PATH = '/etc/sib-upp-management/config.php';
     public const ENV_PATH = '/etc/sib-upp-management/.env';

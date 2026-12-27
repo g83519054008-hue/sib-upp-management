@@ -3,7 +3,7 @@ declare(strict_types=1);
 // Синтетические ответы транспорта. Проверяется только действующий контракт MCP, без прежнего планировщика.
 use Sib\Management\{McpUppVerified,OData,Transport,Excel};
 foreach (['Config','Transport','Report','Tools','ReportRequest','DocumentCatalog','DocumentReport','ManagementSummary','ManagedReport','AccountingLedger','StockDiscrepancy','OData','Queue','Excel','McpQuery','McpUppVerified'] as $name) {
-    require_once __DIR__.'/../module/sib.management/lib/'.$name.'.php';
+    require_once __DIR__.'/../module/ooosib.management/lib/'.$name.'.php';
 }
 function verifyTemplate(bool $ok,string $label): void {
     if (!$ok) throw new RuntimeException($label);

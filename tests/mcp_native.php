@@ -2,7 +2,7 @@
 declare(strict_types=1);
 use Sib\Management\{McpMetadata,McpQuery,McpReader,McpContract,McpToolAdapter,McpGateway,OData,Excel,MetadataTransport,TimedTransport,Diagnostics,Queue};
 foreach (['Config','Transport','PublishedSchema','Report','Tools','ReportRequest','DocumentCatalog','DocumentReport','ManagementSummary','ManagedReport','AccountingLedger','StockDiscrepancy','OData','Journal','Queue','Excel','McpMetadata','McpQuery','McpReader','McpContract','McpReadTools','McpUppVerified','McpToolAdapter','McpGateway','Diagnostics'] as $name)
-    require_once __DIR__.'/../module/sib.management/lib/'.$name.'.php';
+    require_once __DIR__.'/../module/ooosib.management/lib/'.$name.'.php';
 function checkMcp(bool $ok,string $label):void { if (!$ok) throw new RuntimeException($label);echo "PASS: $label\n"; }
 final class NativeFixture implements MetadataTransport,TimedTransport {
     public array $calls=[];public int $metadataCalls=0;
@@ -97,7 +97,7 @@ $gateway=new McpGateway($ai,$aiCfg,new McpToolAdapter(new McpReader($od,$cfg),ne
 $result=$gateway->answer('Покажи неизвестный справочник и Excel',$guard,null,$today);
 $names=array_column(array_column($ai->calls[0][2]['tools'],'function'),'name');
 checkMcp(in_array('read_schema_read_catalog',$names,true)&&!in_array('read_data',$names,true)&&!in_array('run_report',$names,true)&&$result['plan_route']==='mcp_native'&&$result['attachment']!==null&&count($od->calls)===1&&!str_contains(json_encode($ai->calls),$org),'Actual Function Calling loop uses native upstream-style contract exclusively');
-checkMcp(str_contains(file_get_contents(__DIR__.'/../module/sib.management/bin/worker.php'),'new \\Sib\\Management\\McpGateway('),'Production worker invokes the native gateway');
+checkMcp(str_contains(file_get_contents(__DIR__.'/../module/ooosib.management/bin/worker.php'),'new \\Sib\\Management\\McpGateway('),'Production worker invokes the native gateway');
 
 // Read limit is a selection limit, independent of bounded AI pages and XLSX.
 $rows=[];for($i=1;$i<=22;$i++) $rows[]=['Description'=>sprintf('Ед. %02d',$i)];
