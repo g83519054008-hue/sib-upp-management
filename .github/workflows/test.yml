@@ -1,0 +1,26 @@
+name: Проверка PHP
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl, mbstring, bcmath, zip, dom, xml, xmlreader, xmlwriter, gd
+          tools: composer:v2
+      - name: Проверка синтаксиса PHP
+        run: find module config tests -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Установка зависимостей
+        run: composer install --working-dir=module/sib.management --no-dev --no-interaction --prefer-dist
+      - name: Проверка чтения, расчётов, очереди, контекста и Excel
+        run: |
+          php tests/run.php
+          for suite in capabilities context scope_matrix mcp_native mcp_read_tools verified_templates bot_commands excel; do
+            php "tests/${suite}.php" || exit 1
+          done
+      - name: Проверка Python-утилит
+        run: python3 -m py_compile scripts/build_upp_metadata_index.py tools/validate_profile.py

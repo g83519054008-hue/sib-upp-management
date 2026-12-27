@@ -1,0 +1,8 @@
+/module/sib.management/vendor
+/config/config.php
+/.env
+*.zip
+*.log
+*.xlsx
+metadata.xml
+/.local-artifacts/
